@@ -171,11 +171,37 @@ nnoremap <silent><nowait> <space>k  :<C-u>CocPrev<CR>
 nnoremap <silent><nowait> <space>p  :<C-u>CocListResume<CR>
 " End of CoC configuration
 
+" Test shortcuts
 nmap <silent> <leader>t :TestNearest<CR>
 nmap <silent> <leader>T :TestFile<CR>
 nmap <silent> <leader>a :TestSuite<CR>
 nmap <silent> <leader>l :TestLast<CR>
 nmap <silent> <leader>g :TestVisit<CR>
 
+" Rust configuration
 let g:rust_clip_command = 'pbcopy'
 let g:rustfmt_autosave = 1
+" End of Rust configuration
+
+" ALE configuration
+let g:ale_echo_msg_format = '[%linter%] %code: %%s'
+let g:ale_virtualtext_cursor = 'disabled'
+
+" Superglue
+autocmd BufNewFile,BufRead *.json.props set syntax=ruby
+
+" Open NERDTree on startup if no file or directory is specified
+autocmd VimEnter * if !argc() | NERDTree | endif
+
+" NERDTree shortcuts
+nnoremap <silent> <leader>e :NERDTreeToggle<CR>
+nnoremap <silent> <leader>f :NERDTreeFind<CR>
+
+" Resize splits on VimResized
+autocmd VimResized * :wincmd =
+
+" Clear search highlight on Enter
+nnoremap <silent> <CR> :nohlsearch<CR><CR>
+
+" Open a new tab with the current buffer
+nnoremap <silent> <leader>nt :tabnew<CR>:b#<CR>

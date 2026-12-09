@@ -1,4 +1,5 @@
 Plug 'preservim/nerdtree'
+Plug 'MunifTanjim/nui.nvim'
 Plug 'joshdick/onedark.vim'
 Plug 'nicholaides/words-to-avoid.vim'
 Plug 'github/copilot.vim'
@@ -6,3 +7,4 @@ Plug 'APZelos/blamer.nvim'
 Plug 'tpope/vim-rails'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'rust-lang/rust.vim'
+Plug 'neovim/nvim-lspconfig'
