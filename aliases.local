@@ -4,4 +4,75 @@ alias gb="git branch"
 alias be="bundle exec"
 alias ber="bundle exec rspec"
 alias vim="nvim"
+alias gc!="git commit --amend --no-edit"
 alias cleanup-branches='git branch | grep -v "main" | xargs git branch -D'
+alias gupi="git pull origin main -ri"
+alias grbc="git rebase --continue"
+alias fix-cmd-tab="killall Dock"
+
+swap() {
+  if [ $# -ne 2 ]; then
+    echo "Usage: swap file1 file2"
+    return 1
+  fi
+
+  # Ensure both files exist
+  if [ ! -e "$1" ]; then
+    echo "File $1 does not exist"
+    return 1
+  fi
+
+  if [ ! -e "$2" ]; then
+    echo "File $2 does not exist"
+    return 1
+  fi
+
+  tmp=$(mktemp)
+  mv "$1" $tmp
+  mv "$2" "$1"
+  mv $tmp "$2"
+}
+
+runxtimes() {
+  for i in $(seq 1 $1)
+  do
+    "${@:2}" ; [[ ! $? == 0 ]] && break
+  done
+  echo "runxtimes results: success $i out of $1 times"
+}
+
+start() {
+  # Navigate to the project directory
+  cd ~/src/thoughtbot/rcis-workspace
+  
+  # Start colima
+  colima start
+  
+  # Make sure the tmux server is running
+  tmux start-server
+  
+  # Define session name
+  path_name="$(basename "$PWD" | tr . -)"
+  session_name=$path_name
+  
+  # Check if the session exists
+  tmux has-session -t "$session_name" 2>/dev/null
+  
+  if [ $? -ne 0 ]; then
+    # Create a new session with docker-compose
+    tmux new-session -d -s "$session_name" -n "docker" "docker-compose up"
+    
+    # Create vim window
+    tmux new-window -t "$session_name" -n "vim" "vim"
+    
+    # Create server window for bin/dev
+    tmux new-window -t "$session_name" -n "server" 
+    tmux send-keys -t "$session_name:2" "echo 'Run bin/dev when database is ready'" C-m
+    
+    # Go back to first window
+    tmux select-window -t "$session_name:0"
+  fi
+  
+  # Attach to the session
+  tmux attach-session -t "$session_name"
+}

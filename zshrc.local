@@ -1,2 +1,9 @@
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
 eval $(thefuck --alias)
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+export OVERMIND_TMUX_CONFIG=~/.overmind.tmux.conf
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+
+# Resolve partial versions in .nvmrc / .node-version (e.g. a bare `22`)
+# against the newest matching version already installed.
+export ASDF_NODEJS_LEGACY_FILE_DYNAMIC_STRATEGY=latest_installed
